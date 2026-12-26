@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>海边的一天 · 三格选片练习</title>
+<style>
+:root{--paper:#f8f5eb;--ink:#183933;--sub:#53675d;--rule:#c9cec0;--jade:#106152;--orange:#a44021;--cream:#fffdf5;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1240px;margin:auto;padding:0 3.2% 36px}
+h1,h2,p,figure,fieldset{margin:0}
+h1{font:800 clamp(32px,4vw,48px)/1.2 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.04em}
+h2{font-size:18px;line-height:1.5}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer;border:0;padding:0;background:none}
+a{text-decoration:none}
+:focus-visible,input:focus-visible+span{outline:3px solid #ffac4b;outline-offset:3px}
+.top,.brand,.actions,.row,.pair,.cover,.intro,.choice,.screen-info,.foot{display:flex;align-items:center;gap:12px}
+.top,.row,.cover,.intro,.choice,.screen-info,.foot{justify-content:space-between}
+.top{padding:17px 0 15px;border-bottom:1px solid var(--rule)}
+.brand{font-size:15px;font-weight:740;gap:9px}
+.brand svg{width:31px;height:25px}
+.actions{gap:19px;font-size:13px}
+.actions>*{display:flex;align-items:center;gap:5px;min-height:32px}
+.actions svg,.flip svg{width:16px;height:16px}
+.actions>*:hover,.flip:hover{text-decoration:underline;text-underline-offset:4px}
+.intro{gap:26px;padding:26px 0;justify-content:flex-start}
+.titleblock{display:flex;align-items:center;gap:13px;flex-shrink:0}
+.seal{display:grid;place-items:center;width:37px;height:37px;border:1px solid currentColor;transform:rotate(-7deg);color:var(--orange);font-size:13px;line-height:1.07;font-weight:720;letter-spacing:.08em;padding-left:1px}
+.brief{border-left:1px solid var(--rule);padding-left:24px;max-width:720px;text-wrap:pretty}
+.brief b{color:var(--orange)}
+.small{font-size:13px;color:var(--sub)}
+.pair{align-items:baseline}
+.flip{display:inline-flex;align-items:center;gap:6px;color:var(--jade);font-size:14px;font-weight:650;min-height:34px}
+.shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:10px}
+.entry{min-width:0;background:var(--cream);border:1px solid var(--rule);padding:6px 6px 4px;border-radius:6px}
+.art{width:100%;position:relative;overflow:hidden;border-radius:3px;background:#e4dac9;aspect-ratio:300/196}
+.art svg{width:100%;height:100%;display:block}
+.id{font:600 13px/1.25 var(--mono);color:var(--cream);background:#153530ed;position:absolute;top:7px;left:7px;padding:3px 6px;border-radius:3px}
+.caption,.meta{display:flex;align-items:baseline;justify-content:space-between;gap:4px;padding:0 4px}
+.caption{margin:7px 0 1px}
+.caption b{font-size:15px;font-weight:680}
+.score{color:var(--orange);font:680 16px/1.2 var(--mono)}
+.score small{font:500 11px/1.2 system-ui}
+.meta{align-items:center;color:var(--sub);font:13px var(--mono)}
+.permit{color:var(--jade);font:600 12px/1.5 system-ui,"PingFang SC",sans-serif;display:inline-flex;align-items:center;gap:4px;padding:5px 0;min-height:31px}
+.permit:before{content:"";border-radius:100%;width:7px;height:7px;background:currentColor}
+.permit[aria-pressed=false]{color:var(--orange)}
+.permit:hover{ text-decoration:underline;text-underline-offset:3px}
+.workspace{display:grid;grid-template-columns:minmax(360px, 4fr) minmax(0, 7fr);margin-top:25px;gap:25px}
+.rules,.wall{min-width:0}
+.rules{padding:13px 0 0;display:flex;flex-direction:column;border-top:2px solid var(--ink)}
+.rules h2{margin-bottom:9px}
+fieldset{margin:0;padding:0;border:none;min-width:0}
+.choice{padding:10px 0;border-bottom:1px solid var(--rule);gap:8px}
+.choice legend{float:left;font-size:14px;line-height:36px;font-weight:600}
+.tabs{border:1px solid #abbab1;border-radius:6px;display:flex;flex:1;max-width:268px}
+.tabs label{flex:1;position:relative}
+.tabs input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.tabs span{display:block;text-align:center;border-radius:4px;color:var(--sub);font-size:13px;line-height:35px;white-space:nowrap}
+.tabs input:hover+span{background:#e0e9de}
+.tabs input:checked+span{color:#fff;background:var(--jade);font-weight:620}
+.check{display:flex;justify-content:space-between;align-items:center;font-weight:680;font-size:15px;margin-top:18px;border-radius:6px;border:1px solid var(--ink);padding:10px 15px;background:var(--cream)}
+.check:hover{background:#e8eade}
+.check span{font:18px/1 var(--mono)}
+.wall{background:var(--ink);color:var(--cream);border-radius:8px;padding:18px 21px 16px;display:flex;flex-direction:column}
+.screen-info{margin-bottom:12px}
+.tag{color:#c9ded2;font:13px var(--mono)}
+#screen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.slot{min-width:0}
+.slot .art{border:3px solid var(--cream)}
+.slot figcaption{display:flex;align-items:center;justify-content:space-between;margin-top:6px;gap:3px;font-size:13px}
+.slot time{font:13px var(--mono);color:#c9ded2}
+.empty .art{display:grid;place-items:center;border:1px dashed #8caca0;background:#1e433d;color:#c9ded2;font-size:14px}
+.detail{margin-top:auto;padding-top:14px}
+#trace{font-size:13px;color:#c9ded2}
+#hint{margin-top:5px;color:#fff6dc;font-size:14px}
+#hint b{color:#ffd58c}
+#report{margin-top:23px;border:1px solid var(--rule);border-radius:8px;background:var(--cream);padding:18px}
+#report[hidden]{display:none}
+#report p{font-size:14px;margin-top:5px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;margin-top:12px}
+th,td{border-top:1px solid var(--rule);vertical-align:top;padding:9px 10px 9px 0}
+th{color:var(--sub);font-weight:600}
+td.output{font-family:var(--mono);font-size:13px;white-space:nowrap}
+th:last-child,td:last-child{white-space:nowrap;padding-right:0}
+.pass{color:var(--jade);font-weight:700}
+.fail{color:var(--orange);font-weight:700}
+.foot{margin-top:21px;border-top:1px solid var(--rule);padding-top:12px;font-size:12px;color:var(--sub)}
+.pictures{position:absolute;width:0;height:0;overflow:hidden}
+@media(max-width:1000px){
+ .shelf{gap:8px}.entry{padding:4px}.caption,.meta{padding:0 2px}.score{font-size:14px}.caption b{font-size:14px}.meta{font-size:12px}.permit:before{display:none}
+ .workspace{gap:16px;grid-template-columns:minmax(307px, 4fr) minmax(0, 6fr)}
+ .tabs span{font-size:12px}.wall{padding:16px 15px}.slot figcaption{flex-wrap:wrap}
+}
+@media(max-width:820px){
+ .shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.entry{padding:6px}.permit:before{display:block}
+ .workspace{grid-template-columns:1fr;margin-top:21px}.tabs{max-width:72%}.tabs span{font-size:14px}.choice{padding:7px 0}
+ .intro{flex-direction:column;align-items:flex-start;gap:11px;padding:18px 0 15px}
+ .brief{border:none;padding:0}.seal{font-size:11px;width:31px;height:31px}
+ .rules{padding-top:10px}.rules h2{margin:0}
+ .check{margin-top:12px}.slot figcaption{font-size:14px}
+}
+@media(max-width:550px){
+ main{padding:0 14px 26px}.top{padding:11px 0}.brand{font-size:14px;gap:6px}.brand svg{width:25px}.actions{font-size:12px;gap:10px}
+ .actions svg{width:14px}.brief{font-size:14px}.pair{gap:5px;flex-wrap:wrap}.small{font-size:12px}.flip{font-size:13px;min-width:95px;justify-content:flex-end}
+ .shelf{gap:6px;margin-top:7px}.entry{padding:3px}.id{font-size:11px;top:4px;left:4px;padding:1px 4px}
+ .caption{margin-top:5px}.caption b,.score{font-size:13px}.score small,.permit:before{display:none}
+ .permit{font-size:11px;min-height:30px}.meta{font-size:11px}.choice legend{font-size:13px}.tabs{max-width:74%}.tabs span{font-size:12px}
+ #screen{gap:6px}.wall{padding:13px 11px}.slot .art{border-width:2px}.slot figcaption,.slot time{font-size:12px}
+ h2{font-size:16px}.tag{font-size:12px}.detail{padding-top:9px}#trace{font-size:12px}#hint{font-size:13px}
+ #report{padding:11px}table,td.output{font-size:12px}th,td{padding:8px 5px 8px 0}td.output{width:24%;word-spacing:-.42em}
+ th:last-child,td:last-child{width:2.4em;text-align:right}
+ .foot{flex-wrap:wrap;gap:5px}
+}
+@media(max-width:355px){
+ .brand svg,.actions svg,.score small{display:none}.entry{padding:2px}.caption b,.score{font-size:12px}.meta{font-size:10px}
+ .permit{font-size:10px}.caption,.meta{padding:0}.tabs span{font-size:11px}.pair .small{display:none}
+}
+@media print{
+ .top .actions,.flip,.check{display:none}
+ body{background:white;font-size:12px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ main{max-width:none;padding:0}.shelf{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .workspace{grid-template-columns:1fr 1.3fr}.wall,#report,.entry{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 32 25" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 8V2h7m16 0h7v6m0 9v6h-7M8 23H1v-6"/><path d="m5 18 7-8 5 5 3-3 7 6Z" fill="currentColor"/><circle cx="22" cy="7" r="3" fill="#dc6235" stroke="none"/></svg>三格选片练习</div>
+  <div class="actions">
+    <a id="csv" download="海边的一天.csv"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>下载当前表格</a>
+    <button id="reset"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3v6h6M3 9a7 7 0 1 1 1 6"/></svg>重置</button>
+  </div>
+</header>
+<section class="intro" aria-label="展览要求">
+  <div class="titleblock"><h1>海边的一天</h1><span class="seal">小型<br>影展</span></div>
+  <p class="brief">从<b>已授权</b>的作品中选得分最高的三张。同分时先拍的入选，拍摄时间也相同就选编号小的。<br>上墙时按<b>拍摄时间</b>从早到晚排，同一时间按编号升序。不够三张就留空。</p>
+</section>
+<section aria-labelledby="photos">
+  <div class="row"><div class="pair"><h2 id="photos">六张来稿</h2><span class="small">点授权状态可切换</span></div>
+  <button class="flip" id="flip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 6h15l-4-4m5 12H3l4 4"/></svg>反转表格行序</button></div>
+  <div id="shelf" class="shelf"></div>
+</section>
+<section class="workspace" aria-label="编辑规则和预览">
+  <div class="rules">
+    <h2>试改选片计划</h2>
+    <fieldset class="choice">
+      <legend>授权筛选</legend>
+      <div class="tabs">
+        <label><input type="radio" name="filter" value="after" checked><span>取前三后筛</span></label>
+        <label><input type="radio" name="filter" value="before"><span>筛完取前三</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="choice">
+      <legend>同分取舍</legend>
+      <div class="tabs">
+        <label><input type="radio" name="tie" value="time"><span>拍得早</span></label>
+        <label><input type="radio" name="tie" value="row" checked><span>表里靠前</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="choice">
+      <legend>上墙顺序</legend>
+      <div class="tabs">
+        <label><input type="radio" name="display" value="score" checked><span>高分在前</span></label>
+        <label><input type="radio" name="display" value="time"><span>按时间排</span></label>
+      </div>
+    </fieldset>
+    <button class="check" id="check" aria-controls="report" aria-expanded="false">用五组样例验收<span aria-hidden="true">↗</span></button>
+  </div>
+  <div class="wall" aria-live="polite" aria-atomic="true">
+    <div class="screen-info"><h2>展墙预览</h2><span id="count" class="tag"></span></div>
+    <div id="screen"></div>
+    <div class="detail"><p id="trace"></p><p id="hint"></p></div>
+  </div>
+</section>
+<section id="report" hidden tabindex="-1" aria-labelledby="reportTitle">
+  <h2 id="reportTitle"></h2>
+  <p>用固定样例检查当前三条规则，手动切换来稿授权不会改写参考答案。调整规则后会自动重算。</p>
+  <table>
+    <thead><tr><th scope="col">测试输入</th><th scope="col">应有顺序</th><th scope="col">实际顺序</th><th scope="col">结果</th></tr></thead>
+    <tbody id="tests"></tbody>
+  </table>
+</section>
+<div class="foot"><span>Codex 计划模式 · 第 6.6 节配套练习</span><span>虚构数据和原创插画 · 离线运行，刷新后复原</span></div>
+<noscript>请在浏览器中开启 JavaScript，或直接阅读随附的 README.md。</noscript>
+</main>
+<!-- Six original vector scenes. All references stay in this file. -->
+<svg class="pictures" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<defs>
+  <g id="gull" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+    <path d="M0 0q11-1 16 7 5-9 15-10"/>
+  </g>
+  <g id="boat">
+    <path fill="#302d38" d="M0 0h78L67 10H13Z"/>
+    <path stroke="#312d37" stroke-width="2" d="M37 0v-75"/>
+    <path fill="#fff4ce" d="M33-73 0-5h33Z"/>
+    <path fill="#ffdd9e" d="M41-66 68-5H41Z"/>
+    <path fill="#ad3c25" d="M37-73H19l18 7Z"/>
+  </g>
+  <symbol id="p01" viewBox="0 0 300 196">
+    <path fill="#19304f" d="M0 0h300v196H0z"/>
+    <g fill="#fff2ce">
+      <circle cx="84" cy="37" r="20"/><circle cx="24" cy="78" r="1.7"/><circle cx="132" cy="54" r="1.7"/>
+      <circle cx="163" cy="17" r="1.4"/><circle cx="218" cy="14" r="1.6"/><circle cx="269" cy="36" r="2"/>
+      <circle cx="122" cy="20" r="1.5"/><circle cx="260" cy="76" r="1.4"/><circle cx="285" cy="92" r="1.8"/>
+    </g>
+    <path fill="#1f5371" d="M0 107 51 92l33 15 54-9 59 15 53-19 50-4v106H0Z"/>
+    <path fill="#288891" d="M0 123h300v73H0z"/>
+    <path fill="#8cc8b6" d="M69 124h34l-29 6 43 4-62 7 40-1 23 5-86 7 71-1 20 9-93 1 76-5-54-1 21-5 28-4-60-3 45-9-28-3 31-5Z"/>
+    <path fill="#fbdc8e" opacity=".53" d="M211 54 0 64v41l211-46Z"/>
+    <path fill="#f7e1ad" d="M196 68h27l10 81h-49Z"/>
+    <path fill="#ee6742" d="m196 70 27 8 3 20-33-11Zm-6 39 39 12 3 21-45-14Z"/>
+    <path fill="#0d2f40" d="M192 67h36v6h-36zM194 49l16-15 16 15zM204 126h9v21h-9zM207 29h4v11h-4z"/>
+    <path fill="#fff5af" stroke="#0f2939" stroke-width="3" d="M199 49h21v17h-21z"/>
+    <path fill="#0c3841" d="m95 186 45-34 42-6 30 5 53-21 35 9v57H0v-13Z"/>
+    <path fill="#102738" d="m118 196 49-31 68 9 35-23 30-2v47Z"/>
+  </symbol>
+  <symbol id="p02" viewBox="0 0 300 196">
+    <path fill="#ffd7a5" d="M0 0h300v196H0z"/>
+    <circle cx="192" cy="72" r="46" fill="#f77e4d"/>
+    <path fill="#fff2cd" d="M15 58h80a19 19 0 0 0-19-11 23 23 0 0 0-43 1q-11-2-18 10ZM219 34h69q-4-6-18-7-10-18-27-1-17-1-24 8Z"/>
+    <path fill="#43848c" d="m0 90 29-21 38 16 28-13 46 29h79l34-17 19-3 27-17v132H0Z"/>
+    <path fill="#79c4b3" d="M0 106h300v90H0z"/>
+    <path fill="#ffedbd" d="M153 106h80l-26 4-45 2 74 3-53 4-41-2 53-3-40-3Zm13 18h57l-47 4 63 3-86 2 35-6Zm-15 16h73l-19 4h-68Z"/>
+    <path fill="#216068" d="M0 103q47 2 63 19 27-4 56 19l-25 19 46 36H0Z"/>
+    <path fill="#ffedbd" d="M300 130q-27 29-105 32T60 196h240Z"/>
+    <path fill="#e9aa69" d="M300 143q-26 24-107 29-72 4-100 24h207Z"/>
+    <g color="#204e54"><use href="#gull" transform="translate(94 35) scale(.81)"/><use href="#gull" transform="translate(126 54) scale(.55)"/></g>
+    <path fill="#143d42" d="m0 150 42-15 34 12 25 23-38 2-35 24H0Z"/>
+  </symbol>
+  <symbol id="p03" viewBox="0 0 300 196">
+    <path fill="#8dd1c8" d="M0 0h300v196H0z"/>
+    <path fill="#fff5d5" d="M20 66q8-14 31-13 22-36 55-7 30-3 42 20Zm160-31q14-13 30-10 18-21 40 1 19-1 31 9Z"/>
+    <path fill="#518e89" d="m0 107 26 8 26-11 48 22 55-20 39-5 49 12 57-24v107H0Z"/>
+    <path fill="#296574" d="M0 137h300v59H0z"/>
+    <path fill="#80c8b7" d="M0 157h108l-49 4H0Zm166 18h134v6h-60l27-3h-92Zm-141 9h117l-50 5H9Z"/>
+    <g fill="none" stroke="#b54c33">
+      <path stroke-width="3.5" d="M0 89q51 2 86-61 46 104 147 47 25 25 67 17"/>
+      <path stroke-width="1.6" d="M13 88v16m21-19v22m19-36v38m18-59v62m32-53v57m22-35v37m22-26v28m21-24v26m21-27v30m21-36v39m42-41v46m23-40v42"/>
+      <path stroke-width="9" d="M87 25v144m146-99v79"/>
+    </g>
+    <path stroke="#f27b41" stroke-width="3" d="M83 25v134m147-88v72"/>
+    <path fill="#283e45" d="m0 99 300 32v6L0 111Zm64 67h46l4 10H60Zm157-18h24v7h-24Z"/>
+    <path stroke="#f9c575" stroke-width="3" d="M0 99 300 131"/>
+    <g color="#2e5754"><use href="#gull" transform="translate(161 50) scale(.74)"/></g>
+  </symbol>
+  <symbol id="p04" viewBox="0 0 300 196">
+    <path fill="#f8ddab" d="M0 0h300v196H0Z"/>
+    <path fill="#71b6b1" d="M0 0h300v88H0z"/>
+    <path fill="#f7b77c" d="M12 42h104v93H12zm179-21h89v126h-89z"/>
+    <path fill="#f9efcc" d="M52 58h78v67H52zm120-13h62v82h-62z"/>
+    <path fill="#376865" d="M67 65h13v25H67zm22 0h13v25H89zm111-36h15v12h-15zm50 2h13v23h-13zm-128 65h57v30h-57z"/>
+    <path fill="#176559" d="M0 109h300v13H0Z"/>
+    <path fill="#3d4b3c" d="M198 73h5v82h-5zm-122 9h6v67h-6z"/>
+    <path fill="#e75b32" d="m-15 93 92-52 92 52q-18 16-37 0-19 16-37 0-18 16-37 0-18 16-37 0-18 16-36 0Z"/>
+    <path fill="#fff6d8" d="m77 41 55 52q-19 16-37 0Zm0 0L58 93Q40 109 21 93Z"/>
+    <path fill="#f8b837" d="m124 81 80-44 80 44q-17 13-32 0-16 13-32 0-16 13-32 0-16 13-32 0-16 13-32 0Z"/>
+    <path fill="#fff3ca" d="m204 37 48 44q-16 13-32 0Zm0 0-16 44q-16 13-32 0Z"/>
+    <path fill="#aa5138" d="M0 142h141v54H0Zm183-12h107v38H183Z"/>
+    <path fill="#183d36" d="M0 134h148v10H0Zm173-9h125v8H173Z"/>
+    <g fill="#f08725"><circle cx="24" cy="123" r="12"/><circle cx="50" cy="124" r="12"/><circle cx="37" cy="108" r="11"/><circle cx="203" cy="115" r="10"/><circle cx="225" cy="115" r="10"/></g>
+    <g fill="#60905d"><circle cx="105" cy="119" r="16"/><circle cx="130" cy="127" r="9"/><circle cx="266" cy="113" r="13"/></g>
+    <path stroke="#df8e62" stroke-width="5" d="M8 156h125M8 170h125m55-28h95"/>
+    <path fill="#254d48" d="m157 196 110-17 33 7v10Z"/>
+  </symbol>
+  <symbol id="p05" viewBox="0 0 300 196">
+    <path fill="#ef855e" d="M0 0h300v196H0Z"/>
+    <circle cx="184" cy="92" r="65" fill="#ffda87"/>
+    <path fill="#f8b477" d="M0 65h170l-63 6H0Zm300-23H190l56 5h54Z"/>
+    <path fill="#9e5752" d="m0 100 62-13 43 13 53 21 55-10 55-26 32 3v108H0Z"/>
+    <path fill="#5c4d60" d="m0 99 61 1 80 27 88-14 71-13v96H0Z"/>
+    <path fill="#327979" d="M0 124h300v72H0z"/>
+    <path fill="#faad6a" d="M135 124h111l-70 6 89 5-115 6 83 6-98 13 82 4-144 8 94-14-43-8 82-4-81-6 74-6-60-3Z"/>
+    <use href="#boat" transform="translate(51 149) scale(1.5)"/>
+    <use href="#boat" transform="translate(223 132) scale(.48)"/>
+    <path fill="#1e545d" d="m0 170 58-2-29 6 69-4 36 7-100 3 73 7 148-16 45-3v28H0Z"/>
+    <g color="#5c3641"><use href="#gull" transform="translate(197 24) scale(.65)"/><use href="#gull" transform="translate(227 39) scale(.83)"/></g>
+  </symbol>
+  <symbol id="p06" viewBox="0 0 300 196">
+    <path fill="#4ca9a2" d="M0 0h300v196H0Z"/>
+    <path fill="#85cfc2" d="M0 0h300v37L0 150Z"/>
+    <path fill="#246e7c" d="m0 161 300-81v116H0Z"/>
+    <g fill="none" stroke="#fdf1ce" stroke-width="3" opacity=".76"><path d="m15 130 61-17m-28 36 28-8m159 24 48-12m-22-103 38-10M70 41l50-12m87 156 67-17m-137-1 28-7"/></g>
+    <path fill="#eeb177" d="M0 0h40l28 196H0Z"/>
+    <path fill="#ffdf9e" d="M0 123h61l7 73H0Z"/>
+    <path stroke="#255366" stroke-width="11" fill="none" d="M20 42q3-14 19-9l53 17q10 3 12 14l10 47m-84-24q6-12 22-6l50 18"/>
+    <path fill="#1c5361" d="m47 71 147-18 3 24L50 96Z" opacity=".58"/>
+    <path fill="#fffbe6" d="m18 50 155-20 4 30L22 80Z"/>
+    <g transform="translate(217 114) rotate(-19)" fill="none" stroke-width="17">
+      <circle cx="4" cy="8" r="32" stroke="#185060"/><circle r="32" stroke="#fff8de"/>
+      <circle r="32" stroke="#ed6141" stroke-dasharray="25.13 25.13"/>
+    </g>
+  </symbol>
+</defs>
+</svg>
+<script>
+"use strict";
+// 同一天的样例，时刻统一用两位小时和两位分钟，编号均为两位数字。
+const source = [
+  {id:"01", title:"灯塔", time:"20:40", score:89,  allowed:true},
+  {id:"02", title:"初潮", time:"06:05", score:94,  allowed:true},
+  {id:"03", title:"跨海", time:"15:20", score:100, allowed:false},
+  {id:"04", title:"早市", time:"08:10", score:89,  allowed:true},
+  {id:"05", title:"归帆", time:"17:45", score:96,  allowed:true},
+  {id:"06", title:"午泳", time:"12:30", score:81,  allowed:true}
+];
+
+function compare(a,b) { return a < b ? -1 : a > b ? 1 : 0; }
+function byTime(a,b) { return compare(a.time,b.time) || compare(a.id,b.id); }
+
+function makeShow(data,plan) {
+  const pool = plan.filter === "before" ? data.filter(p => p.allowed) : data.slice();
+  // 同分时，稳定排序自然保留表格行序，可用它演示未写明规则的后果。
+  pool.sort((a,b) => b.score-a.score || (plan.tie==="time" ? byTime(a,b) : 0));
+  const top = pool.slice(0,3);
+  const chosen = top.filter(p => p.allowed);
+  const shown = chosen.slice();
+  if (plan.display==="time") shown.sort(byTime);
+  return {top,chosen,shown};
+}
+
+const fixtures = [
+  ["原始六行",source,"02 04 05"],
+  ["整表反转",source.slice().reverse(),"02 04 05"],
+  ["05 也撤回授权",source.map(p=>p.id==="05"?{...p,allowed:false}:p),"02 04 01"],
+  ["只授权 02、05",source.map(p=>({...p,allowed:["02","05"].includes(p.id)})),"02 05"],
+  ["反转后，01 也改在 08:10 拍",source.slice().reverse().map(p=>p.id==="01"?{...p,time:"08:10"}:p),"02 01 05"]
+];
+function ids(items) { return items.map(p=>p.id).join(" "); }
+function verify(plan) {
+  return fixtures.map(([name,data,want])=>{
+    const got=ids(makeShow(data,plan).shown);
+    return {name,want,got,ok:got===want};
+  });
+}
+
+const $ = id => document.getElementById(id);
+const radios = Array.from(document.querySelectorAll(".rules input"));
+const readPlan = () => Object.fromEntries(radios.filter(r=>r.checked).map(r=>[r.name,r.value]));
+let photos = source.slice();
+
+function picture(p) {
+  return '<div class="art"><svg viewBox="0 0 300 196" aria-hidden="true"><use href="#p'+p.id+
+    '"/></svg><span class="id">'+p.id+'</span></div>';
+}
+
+function renderShelf() {
+  $("shelf").innerHTML=photos.map(p=>
+    '<article class="entry">'+picture(p)+'<div class="caption"><b>'+p.title+
+    '</b><span class="score">'+p.score+'<small> 分</small></span></div><div class="meta"><time>'+p.time+
+    '</time><button class="permit" type="button" aria-label="'+p.id+' '+p.title+' 授权" aria-pressed="'+
+    p.allowed+'" data-id="'+p.id+'">'+(p.allowed?"已授权":"未授权")+'</button></div></article>'
+  ).join("");
+  const data=["编号,作品,拍摄时间,分数,已授权",...photos.map(p=>
+    [p.id,p.title,p.time,p.score,p.allowed?"是":"否"].join(","))].join("\r\n")+"\r\n";
+  $("csv").href="data:text/csv;charset=utf-8,"+encodeURIComponent("\uFEFF"+data);
+}
+
+function hintFor(result,plan) {
+  const allowed=photos.filter(p=>p.allowed);
+  const answer=makeShow(photos,{filter:"before",tie:"time",display:"time"});
+  if (result.shown.length < answer.shown.length) {
+    const out=ids(result.top.filter(p=>!p.allowed));
+    return "<b>"+out+" 占了名次。</b> 先取前三再筛掉未授权作品，后面的候选就没机会补进来。";
+  }
+  if (ids(result.chosen)!==ids(answer.chosen)) {
+    const missing=answer.chosen.find(p=>!result.chosen.includes(p));
+    if (missing) return "<b>同分时看谁拍得早。</b> "+missing.id+" 拍于 "+missing.time+"，试试反转表格，看看入选名单会不会变。";
+  }
+  if (ids(result.shown)!==ids(answer.shown))
+    return "<b>选对了，上墙顺序还要改。</b> 看看画面下方的时刻，一天应该从哪张开始？";
+  if (verify(plan).some(t=>!t.ok))
+    return "<b>这次排对了。</b> 换一份表还能选对吗？用五组样例检查这份计划。";
+  if (allowed.length < 3)
+    return "<b>主动留空。</b> 现在只有 "+allowed.length+" 张已授权，空位不会拿未授权作品补。";
+  if (allowed.length===3)
+    return "<b>刚好三张。</b> 再撤回一张的授权，看看空位会怎么处理。";
+  return "<b>选片和上墙都符合要求。</b> 试试撤回 "+result.chosen[0].id+" 的授权，再看看谁会补位。";
+}
+
+function renderReport(plan) {
+  const results=verify(plan);
+  const ok=results.filter(t=>t.ok).length;
+  $("reportTitle").textContent="验收通过 "+ok+" / "+results.length+(ok===results.length?" 组，三条规则都对了":" 组，再试一次");
+  const show = x => (x ? x.split(" ") : []).concat(["—","—","—"]).slice(0,3).join(" · ");
+  $("tests").innerHTML=results.map(t=>'<tr><td>'+t.name+'</td><td class="output">'+
+    show(t.want)+'</td><td class="output">'+show(t.got)+'</td><td class="'+
+    (t.ok?"pass":"fail")+'">'+(t.ok?"通过":"待改")+'</td></tr>').join("");
+}
+
+function renderPreview() {
+  const plan=readPlan(), result=makeShow(photos,plan);
+  $("count").textContent=result.shown.length+" / 3 个展位";
+  $("screen").innerHTML=Array.from({length:3},(_,i)=>{
+    const p=result.shown[i];
+    return p ? '<figure class="slot">'+picture(p)+'<figcaption><b>'+p.title+'</b><time>'+p.time+
+      '</time></figcaption></figure>' : '<div class="slot empty"><div class="art">空位</div></div>';
+  }).join("");
+  $("trace").textContent=(plan.filter==="before"?"先筛授权，再取前三  ":"先取前三  ")+
+    (result.top.map(p=>p.id+(p.allowed?"":"（未授权）")).join(" · ")||"无")+
+    "　→　上墙  "+(ids(result.shown).split(" ").join(" · ")||"无");
+  $("hint").innerHTML=hintFor(result,plan);
+  if (!$("report").hidden) renderReport(plan);
+}
+
+$("shelf").addEventListener("click",e=>{
+  const button=e.target.closest("button[data-id]");
+  if (!button) return;
+  const id=button.dataset.id;
+  photos=photos.map(p=>p.id===id?{...p,allowed:!p.allowed}:p);
+  renderShelf();
+  document.querySelector('button[data-id="'+id+'"]').focus({preventScroll:true});
+  renderPreview();
+});
+$("flip").addEventListener("click",()=>{
+  photos.reverse();
+  renderShelf();
+  renderPreview();
+});
+radios.forEach(r=>r.addEventListener("change",renderPreview));
+$("check").addEventListener("click",()=>{
+  $("report").hidden=false;
+  $("check").setAttribute("aria-expanded","true");
+  renderReport(readPlan());
+  $("report").focus({preventScroll:true});
+  $("report").scrollIntoView({block:"nearest"});
+});
+$("reset").addEventListener("click",()=>{
+  photos=source.slice();
+  radios.forEach(r=>r.checked=r.defaultChecked);
+  $("report").hidden=true;
+  $("check").setAttribute("aria-expanded","false");
+  renderShelf();
+  renderPreview();
+});
+renderShelf();
+renderPreview();
+</script>
+</body>
+</html>
