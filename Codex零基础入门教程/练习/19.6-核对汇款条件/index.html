@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>380 元字幕费怎么收？ · 交叉核对练习</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; color: #1c302d; background: #f4f2e8; font: 16px/1.65 system-ui, sans-serif }
+main { width: min(750px, 92%); margin: 30px auto }
+header, article { padding: 22px 28px; border: 1px solid #d7dbcf; background: #fffef8 }
+header { color: #fffef8; background: #123f38; border: 0; border-radius: 16px 16px 0 0 }
+.meta, .line, footer { display: flex; justify-content: space-between; gap: 10px; align-items: center }
+.meta { color: #f1d681; font-weight: bold; font-size: .86rem; letter-spacing: .06em }
+h1 { margin: .32em 0; font-size: clamp(1.55rem, 5vw, 2.1rem); line-height: 1.32 }
+p { margin: 0 }
+header p { color: #e1eae5 }
+article { border-top: none }
+article:last-child { border-radius: 0 0 16px 16px }
+h2 { margin: 0; font-size: 1.12rem }
+.num { margin-right: .7em; color: #49756d; font: 600 1rem ui-monospace, monospace }
+.tag { font-size: .8rem; color: #53625b }
+.choices { margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px }
+label { position: relative; cursor: pointer }
+label span, button { border-radius: 8px; border: 1px solid #adbbb2; font: inherit; color: inherit }
+label span { display: block; padding: 8px 0; text-align: center }
+input { position: absolute; opacity: 0 }
+label:hover span { background: #f0f3e9 }
+input:checked + span { background: #d7ede4; color: #083f32; border-color: #136553; font-weight: bold; box-shadow: inset 0 0 0 1px #136553 }
+input:focus-visible + span, button:focus-visible, a:focus-visible { outline: 3px solid #bd5b11; outline-offset: 2px }
+.note { margin-top: 14px; font-size: .94rem; padding: 10px 14px; background: #edf5eb; border-left: 3px solid #367759 }
+.note.miss { background: #fff1d9; border-color: #bb580c }
+.note b { margin-right: .55em }
+a { color: #145b50; text-underline-offset: .18em }
+footer { margin: 18px 0 10px; flex-wrap: wrap }
+button { cursor: pointer; color: #fff; background: #145b50; font-weight: bold; padding: .55em 1.1em }
+button:hover { background: #093f37 }
+button[type=reset] { color: #344e47; background: transparent }
+#status { font-weight: bold; margin-right: auto }
+aside { font-size: .86rem; color: #4a5e57 }
+@media (max-width: 560px) {
+  main { margin: 14px auto }
+  header, article { padding: 16px }
+  .line { display: block }
+  .tag { display: block; margin-left: 2.5em }
+  .choices { gap: 6px; font-size: .9rem; margin-top: 8px }
+  #status { width: 100% }
+  button { flex-grow: 1 }
+}
+@media print {
+  body { background: white; font-size: 11pt }
+  main { margin: 0; width: 100% }
+  header, header p, .meta { color: black; background: white }
+  article, header { padding: 10px; break-inside: avoid }
+  button { display: none }
+  input:checked + span::before { content: "✓ " }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="meta"><span>19.6　交叉核对</span><span>课堂练习　/　4 题</span></div>
+  <h1>380 元字幕费怎么收？</h1>
+  <p>美国客户用 Wise 向内地个人支付一次性字幕校对费。第 2 至 4 题各改动第 1 题中的一个条件。判断能否把这条路径列为备选，无需实际转账。</p>
+</header>
+<noscript>本页需要 JavaScript 才能自测。也可以直接阅读同目录 README.md 中的题目和答案。</noscript>
+<form>
+  <div id="questions"></div>
+  <footer>
+    <span id="status" role="status"></span>
+    <button type="reset">重做</button>
+    <button type="submit">核对答案</button>
+  </footer>
+</form>
+<aside>按 2026 年 12 月 27 日的公开规则出题。可备选表示题中所查条件相符，不保证到账。练习可离线完成，点原文链接才会访问外部网站。</aside>
+</main>
+<script>
+const options = ['可备选', '应排除', '待核实'];
+const cases = [
+  {
+    title: '企业账户 → 微信', change: '原始条件', answer: 1,
+    reason: 'Wise 企业账户给个人汇人民币，列出的方式是银联或支付宝。380 元低于限额，也过不了付款账户这一关。',
+    link: 'https://wise.com/help/articles/2955298/guide-to-cny-transfers'
+  },
+  {
+    title: '企业账户 → 支付宝', change: '只改收款方式', answer: 0,
+    reason: 'Wise 列出了美国企业汇款、支付宝收款和 Services 用途。还要核实企业注册号、双方资格和剩余额度。',
+    link: 'https://wise.com/help/articles/2kTApouGnjRj6JM1yduMIL/sending-cny-via-alipay'
+  },
+  {
+    title: '个人账户 → 微信', change: '只换成个人客户', answer: 1,
+    reason: 'Wise 个人账户可以选微信，但该通道只列工资、储蓄和家庭汇款。不能把一次性校对费改报成工资。',
+    link: 'https://wise.com/help/articles/1bd1dHKW4uB8p0lnFbzgoZ/how-to-send-and-receive-cny-via-wechat'
+  },
+  {
+    title: '企业账户 → 微信', change: '只换汇款机构，名称未知', answer: 2,
+    reason: '腾讯说明了跨境收款功能。先问对方准备通过哪家机构汇款，再查它能否办理企业向个人支付的服务费。',
+    link: 'https://www.tenpayglobal.com/individual'
+  }
+];
+const form = document.querySelector('form');
+const statusBox = document.querySelector('#status');
+const questions = document.querySelector('#questions');
+questions.innerHTML = cases.map((item, i) => `
+  <article role="group" aria-labelledby="title${i} change${i}">
+    <div class="line">
+      <h2 id="title${i}"><span class="num">0${i+1}</span>${item.title}</h2>
+      <span class="tag" id="change${i}">${item.change}</span>
+    </div>
+    <div class="choices">${options.map((option, j) => `
+      <label><input type="radio" name="q${i}" value="${j}" required><span>${option}</span></label>
+    `).join('')}</div>
+    <p hidden class="note"><b></b>${item.reason}
+      <a href="${item.link}" target="_blank" rel="noopener noreferrer">核对原文 ↗</a>
+    </p>
+  </article>
+`).join('');
+const notes = questions.querySelectorAll('.note');
+function refresh() {
+  notes.forEach(note => { note.hidden = true; });
+  statusBox.textContent = `已答 ${form.querySelectorAll('input:checked').length} / ${cases.length}`;
+}
+form.addEventListener('change', refresh);
+form.addEventListener('reset', () => {
+  notes.forEach(note => { note.hidden = true; });
+  statusBox.textContent = `已答 0 / ${cases.length}`;
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const values = new FormData(form);
+  let score = 0;
+  cases.forEach((item, i) => {
+    const correct = values.get('q' + i) === String(item.answer);
+    if (correct) score++;
+    const note = notes[i];
+    note.classList.toggle('miss', !correct);
+    note.querySelector('b').textContent = (correct ? '答对了' : '再看看') + ' · ' + options[item.answer];
+    note.hidden = false;
+  });
+  statusBox.textContent = `答对 ${score} / ${cases.length} 题`;
+  (questions.querySelector('.miss') || questions.firstElementChild).closest('article').scrollIntoView({block: 'center'});
+});
+refresh();
+</script>
+</body>
+</html>
