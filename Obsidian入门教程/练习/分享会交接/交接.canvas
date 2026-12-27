@@ -1,0 +1,54 @@
+{
+  "nodes": [
+    {
+      "id": "3e7f4a2a73212c01",
+      "type": "text",
+      "x": -460,
+      "y": 0,
+      "width": 320,
+      "height": 250,
+      "color": "5",
+      "text": "## 01  活动安排\n\n周六 14:00 开始，预计 30 人。\n\n请核对教室、座位和开门时间。"
+    },
+    {
+      "id": "3e7f4a2a73212c02",
+      "type": "file",
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 250,
+      "color": "4",
+      "file": "场地确认.md"
+    },
+    {
+      "id": "3e7f4a2a73212c03",
+      "type": "text",
+      "x": 460,
+      "y": 0,
+      "width": 320,
+      "height": 250,
+      "color": "3",
+      "text": "## 03  通知草稿\n\n本周六 13:45 开始签到。\n\n请到 **东楼 203 室**，分享会 14:00 准时开始。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "abc312fe36d49001",
+      "fromNode": "3e7f4a2a73212c01",
+      "fromSide": "right",
+      "toNode": "3e7f4a2a73212c02",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "核对场地"
+    },
+    {
+      "id": "abc312fe36d49002",
+      "fromNode": "3e7f4a2a73212c02",
+      "fromSide": "right",
+      "toNode": "3e7f4a2a73212c03",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "更新通知"
+    }
+  ]
+}
