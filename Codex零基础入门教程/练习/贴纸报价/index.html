@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>多一毫米，得多用一张纸吗？ · 贴纸报价练习</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #1d302c; background: #f4f2e9; font: 17px/1.6 system-ui, sans-serif; }
+main { width: min(940px, 93%); margin: 32px auto; }
+header, footer { border-block-start: 2px solid; padding-top: 12px; }
+header, footer, button, .caption { font-size: .9rem; }
+header { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+h1 { font-size: clamp(1.45rem, 5vw, 2.35rem); margin: 1.2rem 0 .35rem; line-height: 1.35; }
+h2, p, figure { margin: 0; }
+h2 { font-size: 1.12rem; }
+.cards, .inputs, .quick { display: grid; gap: 14px; }
+.inputs { grid-template-columns: repeat(3, 1fr); }
+.cards { grid-template-columns: 1fr 1fr; }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.panel, figure, .bill { border: 1px solid #a7afa5; border-radius: 12px; padding: 18px; }
+.panel, figure { background: #fffefa; }
+.panel { margin-top: 20px; }
+label { min-width: 0; font-weight: 600; font-size: .94rem; }
+label span { display: block; font-weight: 400; color: #4e615c; }
+input, button { color: inherit; background: white; border: 1px solid #82938d; border-radius: 6px; }
+input { display: block; margin-top: 5px; padding: 8px; width: 100%; font: 600 1.25rem system-ui, sans-serif; }
+button { min-height: 42px; padding: .45rem .85rem; cursor: pointer; font-family: inherit; }
+button:hover { background: #edf5ee; }
+:focus-visible { outline: 3px solid #2359b5; outline-offset: 3px; }
+[aria-invalid=true] { border: 2px solid #a62b12; }
+.bill { background: #174a40; color: white; margin: 14px 0; border-color: transparent; }
+.bill b { font-size: 1.33rem; }
+.bill.error { background: #842a19; }
+figure { display: grid; grid-template-rows: auto auto 1fr auto; align-content: start; gap: 3px; }
+figure.best { border-color: #0c6451; box-shadow: inset 0 0 0 1px #0c6451; }
+.mark { font-size: .87rem; padding: 2px 6px; border-radius: 4px; background: #d2efe0; color: #145347; }
+svg { width: min(86%, 200px); height: auto; margin: 14px auto; display: block;
+  background: #f0ede3; outline: 1px dashed #877d69; }
+figcaption { color: #4f584c; font-size: .96rem; }
+#area { margin: 16px 0 20px; padding: 2px 0 2px 14px; border-left: 4px solid #b15b2a; }
+footer { color: #455650; }
+[hidden] { display: none; }
+@media (max-width: 540px) {
+  main { margin: 16px auto; }
+  .panel, figure, .bill { padding: 12px; }
+  .inputs, .quick { gap: 6px; }
+  button { padding: .4rem .6rem; }
+  .cards { grid-template-columns: 1fr; }
+}
+@media print {
+  main { margin: 0 auto; width: 100%; }
+  .quick { display: none; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .bill, .bill.error { color: black; background: white; border: 1px solid; }
+  svg { width: 128px; }
+  figure { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header><strong>贴纸报价练习</strong><span>可用纸面 200 × 280 毫米</span></header>
+  <h1>多一毫米，得多用一张纸吗？</h1>
+  <p>相邻两枚之间留 2 毫米，四边不用再留。每张纸只排整齐的一种朝向。每单开机费 9 元，另收每张纸 6 元。</p>
+  <noscript>请在允许本地 JavaScript 的浏览器打开文件。</noscript>
+  <section class="panel" aria-label="订单">
+    <div class="inputs">
+      <label>宽（毫米）<span>20–280</span><input id="width" inputmode="numeric" value="65" autocomplete="off"></label>
+      <label>高（毫米）<span>20–280</span><input id="height" inputmode="numeric" value="45" autocomplete="off"></label>
+      <label>数量（枚）<span>1–999</span><input id="qty" inputmode="numeric" value="36" autocomplete="off"></label>
+    </div>
+    <div class="quick" role="group" aria-label="试算样例">
+      <button data-order="65 45 36">65 × 45 · 36 枚</button>
+      <button data-order="66 45 36">66 × 45 · 36 枚</button>
+      <button data-order="66 45 32">66 × 45 · 32 枚</button>
+    </div>
+  </section>
+  <div class="bill" role="status" aria-atomic="true" id="bill">正在计算…</div>
+  <section id="plans" hidden aria-label="两种排法">
+    <div class="cards">
+      <figure id="straight">
+        <h2>照原样排 <span class="mark" hidden>采用</span></h2>
+        <p></p>
+        <svg viewBox="0 0 200 280" width="200" height="280" aria-hidden="true"></svg>
+        <figcaption></figcaption>
+      </figure>
+      <figure id="turned">
+        <h2>转 90° 排 <span class="mark" hidden>采用</span></h2>
+        <p></p>
+        <svg viewBox="0 0 200 280" width="200" height="280" aria-hidden="true"></svg>
+        <figcaption></figcaption>
+      </figure>
+    </div>
+    <p class="caption">图中画的是一张纸最多能摆多少枚。虚线是可用纸面的边界，最后一张可能没摆满。</p>
+    <p id="area"></p>
+  </section>
+  <footer>练习采用虚构店规，按整张纸收费。每张容量相同时照原样排。图形仅供核对排法，不能当作生产用刀模。</footer>
+</main>
+<script>
+'use strict';
+const paper = { w: 200, h: 280, gap: 2 };
+const setup = 9, perSheet = 6;
+
+function layout(w, h) {
+  // n 枚之间只有 n−1 个空隙。给整行末尾借 2 毫米，就可以按等长的格子来数了。
+  const cols = Math.floor((paper.w + paper.gap) / (w + paper.gap));
+  const rows = Math.floor((paper.h + paper.gap) / (h + paper.gap));
+  return { w, h, cols, rows, count: cols * rows };
+}
+
+function quote(w, h, qty) {
+  const straight = layout(w, h);
+  const turned = layout(h, w);
+  const best = turned.count > straight.count ? turned : straight;
+  if (!best.count) return null;
+  const sheets = Math.ceil(qty / best.count);
+  const last = qty - (sheets - 1) * best.count;
+  return { straight, turned, best, sheets, last, price: setup + sheets * perSheet };
+}
+
+const byId = id => document.getElementById(id);
+const fields = ['width', 'height', 'qty'].map(byId);
+const bill = byId('bill');
+const plans = byId('plans');
+
+function draw(id, grid, best) {
+  const frame = byId(id);
+  const { w, h, cols, rows, count } = grid;
+  frame.classList.toggle('best', grid === best);
+  frame.querySelector('.mark').hidden = grid !== best;
+  const svg = frame.querySelector('svg');
+  svg.replaceChildren();
+  const label = frame.querySelector('p');
+  const note = frame.querySelector('figcaption');
+  if (!count) {
+    label.textContent = '这个方向放不下';
+    note.textContent = w > paper.w ? `一枚宽 ${w} 毫米，纸面只有 ${paper.w} 毫米宽。`
+      : `一枚高 ${h} 毫米，纸面只有 ${paper.h} 毫米高。`;
+    return;
+  }
+  label.textContent = `${cols} 列 × ${rows} 行，每张 ${count} 枚`;
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      const rect = document.createElementNS(svg.namespaceURI, 'rect');
+      rect.setAttribute('x', col * (w + paper.gap));
+      rect.setAttribute('y', row * (h + paper.gap));
+      rect.setAttribute('width', w);
+      rect.setAttribute('height', h);
+      rect.setAttribute('fill', grid === best ? '#237462' : '#8a7255');
+      svg.append(rect);
+    }
+  }
+  const occupied = (n, size) => n * size + (n - 1) * paper.gap;
+  note.textContent = `含间距占 ${occupied(cols, w)} × ${occupied(rows, h)} 毫米。` +
+    `多放一列要 ${occupied(cols + 1, w)} 毫米宽，多放一行要 ${occupied(rows + 1, h)} 毫米高。`;
+}
+
+function showError(message) {
+  plans.hidden = true;
+  bill.classList.add('error');
+  bill.textContent = message;
+}
+
+function render() {
+  const values = fields.map(field => field.value.trim());
+  const bounds = [[20, 280], [20, 280], [1, 999]];
+  const issues = [];
+  fields.forEach((field, i) => {
+    const [lo, hi] = bounds[i];
+    const valid = /^[0-9]+$/.test(values[i]) && +values[i] >= lo && +values[i] <= hi;
+    field.setAttribute('aria-invalid', String(!valid));
+    if (!valid) issues.push(`${['宽', '高', '数量'][i]}请输入 ${lo}–${hi} 的整数`);
+  });
+  if (issues.length) return showError(issues.join('，') + '。');
+  const [w, h, qty] = values.map(Number);
+  const result = quote(w, h, qty);
+  if (!result) return showError('两种方向都放不下一枚，请修改尺寸。');
+  const { straight, turned, best, sheets, last, price } = result;
+  const direction = best === turned ? '转 90° 排' : '照原样排';
+  const headline = document.createElement('b');
+  headline.textContent = `${qty} 枚用 ${sheets} 张，共 ${price} 元`;
+  const detail = document.createElement('p');
+  detail.textContent = `${direction}，每张最多 ${best.count} 枚，末张印 ${last} 枚。${setup} + ${sheets} × ${perSheet} = ${price} 元。`;
+  bill.classList.remove('error');
+  bill.replaceChildren(headline, detail);
+  draw('straight', straight, best);
+  draw('turned', turned, best);
+  const limit = Math.floor(paper.w * paper.h / (w * h));
+  const difference = limit === best.count ? '这次恰好能排到这个数。' : `按店规最多排 ${best.count} 枚。`;
+  byId('area').textContent = `只算面积，每张的上限是 ${paper.w * paper.h} ÷ ${w * h} 向下取整，得 ${limit} 枚。` +
+    difference + ' 面积够了，还得看边长和间距。';
+  plans.hidden = false;
+}
+
+fields.forEach(field => field.addEventListener('input', render));
+document.querySelectorAll('[data-order]').forEach(button => {
+  button.addEventListener('click', () => {
+    const values = button.dataset.order.split(' ');
+    fields.forEach((field, i) => { field.value = values[i]; });
+    render();
+  });
+});
+render();
+</script>
+</body>
+</html>
